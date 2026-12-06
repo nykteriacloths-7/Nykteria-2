@@ -35,26 +35,26 @@ export default function ProductSpecModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="spec-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/82 p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/86 p-3 sm:p-6"
     >
-      <div className="relative grid max-h-[92vh] w-full max-w-3xl grid-cols-1 overflow-y-auto border border-white/15 bg-[#0b0b0c] md:grid-cols-12">
+      <div className="relative grid max-h-[92vh] w-full max-w-3xl grid-cols-1 overflow-y-auto border border-white/[0.14] bg-[#08080a] md:grid-cols-12">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close product details"
-          className="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-[#050505] text-[#f5f5f4] transition-colors hover:border-[#f5f5f4] sm:top-4 sm:right-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f5f4]"
+          className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center border border-white/20 bg-[#050505] text-[#f5f5f4] transition-colors duration-150 hover:border-[#f5f5f4] sm:top-4 sm:right-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f5f4]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <div className="aspect-[4/3] bg-[#141416] md:col-span-6 md:aspect-auto md:min-h-[420px]">
+        <div className="aspect-[4/3] border-b border-white/[0.08] bg-[#101013] md:col-span-6 md:aspect-auto md:min-h-[420px] md:border-r md:border-b-0">
           <ProductImageGallery product={product} />
         </div>
 
         <div className="flex flex-col justify-between p-5 sm:p-8 md:col-span-6">
           <div>
             <div className="flex items-center justify-between gap-2 pr-12">
-              <p className="font-mono text-[11px] tracking-[0.14em] text-[#a1a1aa] uppercase tabular-nums sm:text-xs">
+              <p className="font-mono text-[11px] tracking-[0.16em] text-[#a1a1aa] uppercase tabular-nums sm:text-xs">
                 {product.index} · {product.edition}
               </p>
               <span className="shrink-0 font-mono text-base font-medium text-[#f5f5f4] tabular-nums">
@@ -64,7 +64,7 @@ export default function ProductSpecModal({
 
             <h2
               id="spec-modal-title"
-              className="mt-2 font-display text-2xl font-medium text-[#f5f5f4] sm:text-3xl"
+              className="mt-2.5 font-display text-2xl font-medium text-[#f5f5f4] sm:text-3xl"
             >
               {product.name}
             </h2>
@@ -72,7 +72,7 @@ export default function ProductSpecModal({
               {product.silhouetteNote}
             </p>
 
-            <dl className="mt-5 divide-y divide-white/10 border-t border-b border-white/10 text-xs sm:mt-6">
+            <dl className="mt-5 divide-y divide-white/[0.08] border-t border-b border-white/[0.08] text-xs sm:mt-6">
               <div className="flex justify-between py-2.5">
                 <dt className="text-[#71717a]">Availability</dt>
                 <dd className="font-mono text-[#f5f5f4] uppercase">
@@ -107,7 +107,7 @@ export default function ProductSpecModal({
 
             {isAvailable && (
               <div className="mt-5">
-                <span className="block font-mono text-[11px] tracking-[0.14em] text-[#a1a1aa] uppercase">
+                <span className="block font-mono text-[11px] tracking-[0.16em] text-[#a1a1aa] uppercase">
                   Select Size
                 </span>
                 <div className="mt-2 grid grid-cols-4 gap-2">
@@ -117,10 +117,10 @@ export default function ProductSpecModal({
                       type="button"
                       onClick={() => setSelectedSize(size)}
                       aria-pressed={size === selectedSize}
-                      className={`h-11 border font-mono text-xs transition-colors ${
+                      className={`h-11 border font-mono text-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f5f4] ${
                         size === selectedSize
                           ? 'border-[#f5f5f4] bg-[#f5f5f4] text-[#050505]'
-                          : 'border-white/15 bg-[#141416] text-[#a1a1aa] hover:text-[#f5f5f4]'
+                          : 'border-white/15 bg-[#111114] text-[#a1a1aa] hover:border-white/40 hover:text-[#f5f5f4]'
                       }`}
                     >
                       {size}
@@ -138,12 +138,12 @@ export default function ProductSpecModal({
                 onSaveToArchive(product, selectedSize);
                 onClose();
               }}
-              className="mt-6 min-h-[44px] w-full bg-[#f5f5f4] px-5 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#050505] uppercase transition-colors hover:bg-[#d4d4d8]"
+              className="mt-6 min-h-[44px] w-full bg-[#f5f5f4] px-5 py-3.5 text-xs font-semibold tracking-[0.15em] text-[#050505] uppercase transition-colors duration-200 hover:bg-[#d4d4d8] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f5f4]"
             >
               Add to Cart ({selectedSize}) · {formatPriceInr(product.priceInr)}
             </button>
           ) : (
-            <div className="mt-6 flex min-h-[44px] w-full items-center justify-center border border-white/15 bg-[#141416] px-5 py-3.5 font-mono text-xs tracking-[0.14em] text-[#a1a1aa] uppercase">
+            <div className="mt-6 flex min-h-[44px] w-full items-center justify-center border border-white/15 bg-[#111114] px-5 py-3.5 font-mono text-xs tracking-[0.14em] text-[#a1a1aa] uppercase">
               Coming Soon — Preview Only
             </div>
           )}

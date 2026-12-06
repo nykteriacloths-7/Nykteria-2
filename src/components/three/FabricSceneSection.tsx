@@ -282,9 +282,9 @@ export function FabricSceneSection({
 
         {/* Top-left editorial caption & textile construction toggle */}
         <div className="pointer-events-none absolute top-20 right-4 left-4 z-10 flex items-start justify-between gap-3 sm:top-24 sm:right-10 sm:left-10">
-          <div className="pointer-events-auto max-w-[288px] border border-white/10 bg-[#050505]/82 px-3 py-2.5 sm:max-w-sm sm:px-4 sm:py-3">
+          <div className="pointer-events-auto max-w-[260px] border border-white/[0.12] bg-[#050505]/90 px-3.5 py-2.5 sm:max-w-sm sm:px-4 sm:py-3">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-mono text-[10px] tracking-[0.16em] text-[#a1a1aa] uppercase tabular-nums sm:text-[11px] sm:tracking-[0.2em]">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-[#a1a1aa] uppercase tabular-nums sm:text-[11px] sm:tracking-[0.22em]">
                 {activePreset.index} /{' '}
                 {activeStage === 'studio' ? 'Studio Reveal' : 'Cotton Macro'}
               </p>
@@ -306,16 +306,16 @@ export function FabricSceneSection({
               <div
                 role="group"
                 aria-label="Fabric construction type"
-                className="mt-2.5 flex items-center gap-1.5 border-t border-white/10 pt-2 sm:mt-3 sm:pt-2.5"
+                className="mt-2.5 flex items-center gap-1.5 border-t border-white/[0.08] pt-2.5 sm:mt-3"
               >
                 <button
                   type="button"
                   onClick={() => setConstruction('knit')}
                   aria-pressed={construction === 'knit'}
-                  className={`min-h-[36px] px-2.5 py-1 font-mono text-[10px] uppercase transition-colors sm:text-[11px] ${
+                  className={`min-h-[34px] px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors duration-150 whitespace-nowrap sm:text-[11px] ${
                     construction === 'knit'
-                      ? 'bg-[#f5f5f4] text-[#050505]'
-                      : 'bg-[#141416] text-[#a1a1aa] hover:text-[#f5f5f4]'
+                      ? 'bg-[#f5f5f4] font-medium text-[#050505]'
+                      : 'bg-[#111114] text-[#a1a1aa] hover:text-[#f5f5f4]'
                   }`}
                 >
                   Interlock Knit
@@ -324,10 +324,10 @@ export function FabricSceneSection({
                   type="button"
                   onClick={() => setConstruction('twill')}
                   aria-pressed={construction === 'twill'}
-                  className={`min-h-[36px] px-2.5 py-1 font-mono text-[10px] uppercase transition-colors sm:text-[11px] ${
+                  className={`min-h-[34px] px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] uppercase transition-colors duration-150 whitespace-nowrap sm:text-[11px] ${
                     construction === 'twill'
-                      ? 'bg-[#f5f5f4] text-[#050505]'
-                      : 'bg-[#141416] text-[#a1a1aa] hover:text-[#f5f5f4]'
+                      ? 'bg-[#f5f5f4] font-medium text-[#050505]'
+                      : 'bg-[#111114] text-[#a1a1aa] hover:text-[#f5f5f4]'
                   }`}
                 >
                   Heavy Twill
@@ -336,10 +336,10 @@ export function FabricSceneSection({
             )}
           </div>
 
-          <div className="hidden border border-white/10 bg-[#050505]/82 px-3 py-2 sm:block">
+          <div className="hidden border border-white/[0.12] bg-[#050505]/90 px-3.5 py-2 sm:block">
             <span
               ref={depthTextRef}
-              className="font-mono text-xs text-[#f5f5f4] tabular-nums"
+              className="font-mono text-xs tracking-[0.12em] text-[#f5f5f4] tabular-nums"
             >
               Depth 006%
             </span>
@@ -347,12 +347,12 @@ export function FabricSceneSection({
         </div>
 
         {/* Collapsible Bottom Control Dock (Compact single-row grid on mobile & desktop) */}
-        <div className="pointer-events-none absolute bottom-3 left-1/2 z-20 flex w-[94vw] max-w-[780px] -translate-x-1/2 flex-col items-center sm:bottom-5">
+        <div className="pointer-events-none absolute bottom-3 left-1/2 z-20 flex w-[94vw] max-w-[760px] -translate-x-1/2 flex-col items-center sm:bottom-5">
           <button
             type="button"
             onClick={() => setControlsCollapsed((prev) => !prev)}
             aria-expanded={!controlsCollapsed}
-            className="pointer-events-auto mb-1.5 inline-flex min-h-[34px] items-center gap-1.5 border border-white/15 bg-[#0b0b0c]/95 px-3 py-1 text-[11px] font-medium text-[#f5f5f4] transition-colors hover:border-white/35 whitespace-nowrap shrink-0 sm:mb-2 sm:px-3.5 sm:py-1.5 sm:text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f5f4]"
+            className="pointer-events-auto mb-1.5 inline-flex min-h-[32px] items-center gap-1.5 border border-white/[0.14] bg-[#08080a]/95 px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[#d4d4d8] uppercase transition-colors duration-150 hover:border-white/35 hover:text-[#f5f5f4] whitespace-nowrap shrink-0 sm:mb-2 sm:px-3.5 sm:py-1.5 sm:text-[11px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f5f4]"
           >
             {controlsCollapsed ? (
               <>
@@ -368,7 +368,7 @@ export function FabricSceneSection({
           </button>
 
           {!controlsCollapsed && (
-            <div className="pointer-events-auto w-full border border-white/15 bg-[#0b0b0c]/95 p-1.5 sm:p-2.5">
+            <div className="pointer-events-auto w-full border border-white/[0.12] bg-[#08080a]/95 p-1.5 sm:p-2">
               <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 {STAGE_PRESETS.map((preset) => {
                   const isActive = preset.id === activeStage;
@@ -377,10 +377,10 @@ export function FabricSceneSection({
                       key={preset.id}
                       type="button"
                       onClick={() => jumpToStage(preset.progress, preset.id)}
-                      className={`flex min-h-[44px] items-center justify-center gap-1.5 px-2 py-2 text-center transition-colors whitespace-nowrap shrink-0 sm:justify-between sm:px-3.5 sm:py-2.5 sm:text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f5f4] ${
+                      className={`flex min-h-[42px] items-center justify-center gap-1.5 px-2 py-2 text-center transition-colors duration-150 whitespace-nowrap shrink-0 sm:justify-between sm:px-3.5 sm:py-2.5 sm:text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f5f5f4] ${
                         isActive
                           ? 'bg-[#f5f5f4] text-[#050505]'
-                          : 'bg-[#141416] text-[#a1a1aa] hover:bg-[#1c1c20] hover:text-[#f5f5f4]'
+                          : 'bg-[#111114] text-[#a1a1aa] hover:bg-[#1a1a1f] hover:text-[#f5f5f4]'
                       }`}
                     >
                       <span className="text-[11px] font-medium tracking-wide sm:hidden">
@@ -400,7 +400,7 @@ export function FabricSceneSection({
                   );
                 })}
               </div>
-              <div className="mt-1.5 h-0.5 w-full overflow-hidden bg-white/10 sm:mt-2">
+              <div className="mt-1.5 h-0.5 w-full overflow-hidden bg-white/[0.08] sm:mt-2">
                 <div
                   ref={progressBarRef}
                   className="h-full w-full origin-left bg-[#f5f5f4]"

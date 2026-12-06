@@ -1026,19 +1026,24 @@ export default function OwnerPortalModal({
                               />
                             </div>
                             <div>
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="border border-white/20 px-2 py-0.5 font-mono text-[10px] text-[#f5f5f4] uppercase">
+                              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase">
+                                <span className="text-[#f5f5f4]">
                                   {prod.status}
                                 </span>
                                 {prod.isFeatured && (
-                                  <span className="border border-white/30 bg-[#18181b] px-2 py-0.5 font-mono text-[10px] text-[#d4d4d8] uppercase">
-                                    Featured
-                                  </span>
+                                  <>
+                                    <span className="text-[#52525b]" aria-hidden="true">·</span>
+                                    <span className="text-[#d4d4d8]">
+                                      Featured
+                                    </span>
+                                  </>
                                 )}
-                                <span className="border border-white/15 px-2 py-0.5 font-mono text-[10px] text-[#a1a1aa] uppercase">
+                                <span className="text-[#52525b]" aria-hidden="true">·</span>
+                                <span className="text-[#a1a1aa]">
                                   {viewCount} {viewCount === 1 ? 'View' : 'Views'}
                                 </span>
-                                <span className="font-mono text-xs text-[#f5f5f4] tabular-nums">
+                                <span className="text-[#52525b]" aria-hidden="true">·</span>
+                                <span className="text-xs text-[#f5f5f4] tabular-nums">
                                   {formatPriceInr(prod.priceInr)}
                                 </span>
                               </div>
@@ -1141,16 +1146,20 @@ export default function OwnerPortalModal({
                           className="border border-white/15 bg-[#050505] p-4 sm:p-5"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-mono text-sm font-medium text-[#f5f5f4]">
+                            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase">
+                              <span className="text-sm font-medium text-[#f5f5f4]">
                                 {order.id}
                               </span>
                               {order.isTestOrder && (
-                                <span className="border border-white/25 bg-[#141416] px-2 py-0.5 font-mono text-[10px] text-[#f5f5f4] uppercase">
-                                  TEST ORDER
-                                </span>
+                                <>
+                                  <span className="text-[#52525b]" aria-hidden="true">·</span>
+                                  <span className="text-[#f5f5f4]">
+                                    TEST ORDER
+                                  </span>
+                                </>
                               )}
-                              <span className="border border-white/15 px-2 py-0.5 font-mono text-[10px] text-[#a1a1aa] uppercase">
+                              <span className="text-[#52525b]" aria-hidden="true">·</span>
+                              <span className="text-[#a1a1aa]">
                                 {order.paymentStatus}
                               </span>
                             </div>

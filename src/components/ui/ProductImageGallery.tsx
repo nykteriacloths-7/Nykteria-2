@@ -49,7 +49,7 @@ export function ProductImageGallery({
   return (
     <div
       data-testid={`product-gallery-${product.id}`}
-      className={`relative h-full w-full overflow-hidden bg-[#0b0b0c] ${containerClassName}`}
+      className={`relative h-full w-full overflow-hidden bg-[#08080a] ${containerClassName}`}
     >
       <StudioImage
         key={`${product.id}-${currentView.key}-${currentView.src}`}
@@ -68,11 +68,11 @@ export function ProductImageGallery({
           aria-label={`${product.name} image views`}
           className="absolute right-3 bottom-3 left-3 z-10 flex items-center justify-between gap-2"
         >
-          <span className="border border-white/15 bg-[#050505]/88 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-[#a1a1aa] uppercase">
+          <span className="border border-white/[0.12] bg-[#050505]/92 px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-[#a1a1aa] uppercase whitespace-nowrap">
             {currentView.label} View
           </span>
 
-          <div className="flex items-center gap-1 border border-white/15 bg-[#050505]/92 p-1">
+          <div className="flex items-center gap-0.5 border border-white/[0.14] bg-[#050505]/95 p-0.5">
             {views.map((view) => {
               const selected = view.key === currentView.key;
               return (
@@ -85,7 +85,7 @@ export function ProductImageGallery({
                     e.stopPropagation();
                     setActiveKey(view.key);
                   }}
-                  className={`min-h-[34px] px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] uppercase transition-colors sm:min-h-[32px] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#f5f5f4] ${
+                  className={`min-h-[32px] px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] uppercase transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#f5f5f4] ${
                     selected
                       ? 'bg-[#f5f5f4] font-semibold text-[#050505]'
                       : 'text-[#a1a1aa] hover:text-[#f5f5f4]'

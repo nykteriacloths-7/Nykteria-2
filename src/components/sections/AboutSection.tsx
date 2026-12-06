@@ -57,14 +57,14 @@ export const AboutSection = memo(function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="scroll-mt-16 border-b border-white/10 bg-[#050505]/24 pt-20 pb-16 sm:pt-24 sm:pb-20 lg:py-28"
+      className="scroll-mt-16 border-b border-white/[0.08] bg-[#050505]/30 pt-20 pb-16 sm:pt-24 sm:pb-20 lg:py-28"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-5" data-about-item>
-          <p className="font-mono text-xs tracking-[0.2em] text-[#a1a1aa] uppercase">
-            03. About NYKTERIA
+          <p className="font-mono text-xs tracking-[0.22em] text-[#a1a1aa] uppercase">
+            04. About NYKTERIA
           </p>
-          <h2 className="mt-3 font-display text-3xl leading-[1.08] font-medium tracking-tight text-[#f5f5f4] sm:text-5xl">
+          <h2 className="mt-3 font-display text-3xl leading-[1.06] font-medium tracking-tight text-[#f5f5f4] sm:text-5xl">
             Armor distilled to pure monochrome form.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#a1a1aa] sm:mt-6 sm:text-base">
@@ -74,7 +74,7 @@ export const AboutSection = memo(function AboutSection() {
           </p>
         </div>
 
-        <div className="divide-y divide-white/10 border border-white/10 bg-[#09090b]/74 px-5 sm:px-8 lg:col-span-7">
+        <div className="divide-y divide-white/[0.08] border border-white/[0.1] bg-[#08080a]/88 px-6 sm:px-8 lg:col-span-7">
           {DISCIPLINE_PILLARS.map((pillar) => (
             <div
               key={pillar.index}

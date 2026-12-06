@@ -111,10 +111,10 @@ export default function ArchiveDrawer({
       role="dialog"
       aria-modal="true"
       aria-labelledby="archive-drawer-title"
-      className="fixed inset-0 z-50 flex justify-end bg-black/78"
+      className="fixed inset-0 z-50 flex justify-end bg-black/84"
     >
-      <div className="flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#0b0b0c]">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-4 sm:px-6 sm:py-5">
+      <div className="flex h-full w-full max-w-md flex-col border-l border-white/[0.14] bg-[#08080a]">
+        <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-4 sm:px-6 sm:py-5">
           <div className="flex items-center gap-3">
             {step === 'checkout' && (
               <button
@@ -124,7 +124,7 @@ export default function ArchiveDrawer({
                   setStep('cart');
                 }}
                 aria-label="Back to cart"
-                className="inline-flex h-9 w-9 items-center justify-center border border-white/15 text-[#f5f5f4] hover:border-[#f5f5f4]"
+                className="inline-flex h-9 w-9 items-center justify-center border border-white/15 text-[#f5f5f4] transition-colors duration-150 hover:border-[#f5f5f4]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -140,10 +140,10 @@ export default function ArchiveDrawer({
                     ? 'Studio Checkout'
                     : 'Order Recorded'}
               </h2>
-              <p className="font-mono text-[11px] text-[#71717a] uppercase tabular-nums">
+              <p className="font-mono text-[11px] tracking-[0.12em] text-[#71717a] uppercase tabular-nums">
                 {step === 'confirmation' && receipt
                   ? receipt.order.id
-                  : `${totalUnits} ${totalUnits === 1 ? 'Item' : 'Items'} Selected`}
+                  : `${step === 'cart' ? '01' : '02'} · ${totalUnits} ${totalUnits === 1 ? 'Item' : 'Items'} Selected`}
               </p>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function ArchiveDrawer({
             type="button"
             onClick={handleClose}
             aria-label="Close cart"
-            className="inline-flex h-11 w-11 items-center justify-center border border-white/15 text-[#f5f5f4] transition-colors hover:border-[#f5f5f4]"
+            className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-[#f5f5f4] transition-colors duration-150 hover:border-[#f5f5f4]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

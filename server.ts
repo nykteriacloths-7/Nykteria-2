@@ -295,8 +295,7 @@ async function startServer() {
 
   app.post('/api/admin/email-test', requireOwnerAuth, async (_req, res) => {
     const result = await sendDiagnosticTestEmail();
-    const statusCode = result.status === 'sent' ? 200 : 200;
-    res.status(statusCode).json(result);
+    res.status(200).json(result);
   });
 
   // Return clean 404 JSON for unmatched /api routes before SPA fallback
